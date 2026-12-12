@@ -18,9 +18,13 @@ Format der Szene; mit `style="width: …; height: …"` lässt es sich frei beme
 Bis die Szene bereit ist, zeigt das Element einen Spinner. Hat sie Musik, erscheint unten rechts «Ton an»: Browser spielen
 Ton erst nach einem Klick. Die Musik rechnet dann in einem AudioWorklet, die Bilder laufen im Takt mit.
 
-## Beispiel
+## Beispiele
 
-[detroit](https://krizzzly.github.io/spiro-player/beispiele/detroit/): 3D-Wand und Objekt, mit Musik.
+- [detroit](https://krizzzly.github.io/spiro-player/beispiele/detroit/): 3D-Wand und Objekt, mit Musik.
+- [bronzeman](https://krizzzly.github.io/spiro-player/beispiele/bronzeman/): tanzender Bronzemann im Glastunnel, mit Musik.
+
+Die Tänze des Bronzemanns stammen aus «Human Dance Animations FREE» von Kevin Iglesias (Unity Asset Store), fest in
+die Szene übersetzt.
 
 ## Voraussetzungen
 
