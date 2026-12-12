@@ -15,6 +15,9 @@ sie braucht, und liegt bei der Webseite, die sie zeigt.
 `src` ist der Ordner einer exportierten Szene mit `scene.js` und `scene_bg.wasm`. Ohne Höhe übernimmt das Element das
 Format der Szene; mit `style="width: …; height: …"` lässt es sich frei bemessen. Mehrere Szenen auf einer Seite gehen.
 
+Bis die Szene bereit ist, zeigt das Element einen Spinner. Hat sie Musik, erscheint unten rechts «Ton an»: Browser spielen
+Ton erst nach einem Klick. Die Musik rechnet dann in einem AudioWorklet, die Bilder laufen im Takt mit.
+
 ## Voraussetzungen
 
 - WebGPU: aktuelles Chrome oder Edge, Safari ab 26, Firefox ab 141 (Windows). Sonst zeigt das Element einen Hinweis.
