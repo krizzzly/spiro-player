@@ -18,6 +18,10 @@ Format der Szene; mit `style="width: …; height: …"` lässt es sich frei beme
 Bis die Szene bereit ist, zeigt das Element einen Spinner. Hat sie Musik, erscheint unten rechts «Ton an»: Browser spielen
 Ton erst nach einem Klick. Die Musik rechnet dann in einem AudioWorklet, die Bilder laufen im Takt mit.
 
+## Beispiel
+
+[detroit](https://krizzzly.github.io/spiro-player/beispiele/detroit/): 3D-Wand und Objekt, mit Musik.
+
 ## Voraussetzungen
 
 - WebGPU: aktuelles Chrome oder Edge, Safari ab 26, Firefox ab 141 (Windows). Sonst zeigt das Element einen Hinweis.
