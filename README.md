@@ -9,11 +9,12 @@ sie braucht, und liegt bei der Webseite, die sie zeigt.
 ```html
 <script type="module" src="https://krizzzly.github.io/spiro-player/v1/spiro-scene.js"></script>
 
-<spiro-scene src="szenen/meine-szene/"></spiro-scene>
+<spiro-scene src="szenen/meine-szene/" version="…"></spiro-scene>
 ```
 
 `src` ist der Ordner einer exportierten Szene mit `scene.js` und `scene_bg.wasm`. Ohne Höhe übernimmt das Element das
-Format der Szene; mit `style="width: …; height: …"` lässt es sich frei bemessen. Mehrere Szenen auf einer Seite gehen.
+Format der Szene; mit `style="width: …; height: …"` lässt es sich frei bemessen. Mehrere Szenen auf einer Seite gehen. `version` (vom Export) sorgt dafür, dass eine neue Fassung
+der Szene gleich geladen wird und nicht aus dem Zwischenspeicher kommt.
 
 Bis die Szene bereit ist, zeigt das Element einen Spinner. Hat sie Musik, erscheint unten rechts «Ton an»: Browser spielen
 Ton erst nach einem Klick. Die Musik rechnet dann in einem AudioWorklet, die Bilder laufen im Takt mit.

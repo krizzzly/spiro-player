@@ -5,7 +5,9 @@
 //   <spiro-scene src="szenen/detroit/"></spiro-scene>
 //
 // `src` ist der Ordner einer exportierten Szene (tools/web-export.sh: scene.js und scene_bg.wasm, die Szene darin
-// eingebacken, nur mit dem, was sie braucht). Zum Entwickeln geht auch eine Szene als JSON (`src="szene.json"`), dann
+// eingebacken, nur mit dem, was sie braucht). `version` (Hash der WebAssembly-Datei, schreibt der Export) kommt an beide
+// Adressen: Eine neue Fassung hat so neue Adressen und wird nicht aus dem Zwischenspeicher genommen (GitHub Pages
+// speichert 10 Minuten), und JavaScript und WebAssembly passen immer zusammen. Zum Entwickeln geht auch eine Szene als JSON (`src="szene.json"`), dann
 // spielt sie der volle Abspieler aus pkg/ neben dieser Datei (tools/web-build.sh), ohne Musik.
 // Ohne Höhe hat das Element das Format der Szene (quadratisch, bis sie geladen ist). Bis die Szene wirklich bereit ist
 // (geladen, übersetzt, die ersten Bilder auf der Grafikkarte gerechnet), zeigt das Element einen Spinner; dann blendet
@@ -184,6 +186,11 @@ class SpiroSceneElement extends HTMLElement {
     const [js, wasm] = dev
       ? [new URL("./pkg/spiro_web.js", import.meta.url), new URL("./pkg/spiro_web_bg.wasm", import.meta.url)]
       : [new URL("scene.js", dir), new URL("scene_bg.wasm", dir)];
+    const version = this.getAttribute("version");
+    if (version && !dev) {
+      js.searchParams.set("v", version);
+      wasm.searchParams.set("v", version);
+    }
     this.player = await load(js, wasm, progress);
     const { mod } = this.player;
     this.say("Bereitet vor …");
