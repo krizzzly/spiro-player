@@ -1,12 +1,39 @@
 <!doctype html>
 <html lang="de">
-<head><meta charset="utf-8"><title>Spiro-Player</title>
-<style>body{margin:40px auto;max-width:680px;padding:0 20px;font:15px/1.5 system-ui,sans-serif;background:#111;color:#ddd}code{color:#fff}</style></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spiro-Player</title>
+  <meta property="og:title" content="Spiro-Player">
+  <meta property="og:description" content="Szenen aus Spiro in Webseiten abspielen: Galerie der Beispiele.">
+  <style>
+    body { margin: 0; background: #0e0e10; color: #cfcfcf; font: 15px/1.55 system-ui, sans-serif }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 20px 60px }
+    h1 { font-size: 22px; font-weight: 600; margin: 0 0 6px }
+    p { margin: 0 0 18px; color: #9a9a9a }
+    spiro-scene { width: min(100%, 420px); margin: 24px auto; border-radius: 10px; overflow: hidden }
+    pre { background: #18181b; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 13px; color: #e6e6e6 }
+    a { color: #9cc3ff }
+    main { max-width: 1100px }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; margin: 18px 0 32px }
+    .card { display: block; color: #e6e6e6; text-decoration: none }
+    .card img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: #000;
+      border: 1px solid #26262b; transition: border-color .2s, transform .2s }
+    .card:hover img { border-color: #9cc3ff; transform: translateY(-2px) }
+    .card span { display: block; margin-top: 8px; font-size: 14px }
+  </style>
+</head>
 <body>
-<h1>Spiro-Player</h1>
-<p>Gerüst zum Abspielen exportierter Spiro-Szenen in Webseiten:</p>
-<pre><code>&lt;script type="module" src="https://krizzzly.github.io/spiro-player/v1/spiro-scene.js"&gt;&lt;/script&gt;
+  <main>
+    <h1>Spiro-Player</h1>
+    <p>Szenen aus Spiro, im Browser gerechnet (WebGPU), viele mit Musik.</p>
+    <div class="grid">
+      <a class="card" href="beispiele/bronzeman/"><img src="beispiele/bronzeman/vorschau.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span>bronzeman</span></a>
+      <a class="card" href="beispiele/detroit/"><img src="beispiele/detroit/vorschau.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span>detroit</span></a>
+    </div>
+    <p>Einbetten: das Gerüst laden und den Ordner einer exportierten Szene angeben.</p>
+    <pre><code>&lt;script type="module" src="https://krizzzly.github.io/spiro-player/v1/spiro-scene.js"&gt;&lt;/script&gt;
 &lt;spiro-scene src="szenen/meine-szene/"&gt;&lt;/spiro-scene&gt;</code></pre>
-<p>Beispiele: <a href="beispiele/detroit/" style="color:#9cc3ff">detroit</a> (3D-Wand und Objekt, mit Musik), <a href="beispiele/bronzeman/" style="color:#9cc3ff">bronzeman</a> (tanzender Bronzemann, mit Musik)</p>
+  </main>
 </body>
 </html>
